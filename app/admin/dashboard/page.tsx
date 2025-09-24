@@ -22,7 +22,6 @@ export default async function AdminDashboard() {
     const { data, error } = await supabase
       .from('Rifas')
       .select('*')
-      .eq('estado', 'activa')
   
     if (error) {
       console.error("Error fetching rifa:", error);
@@ -54,11 +53,11 @@ export default async function AdminDashboard() {
   const getStatusBadge = (estado: string) => {
     switch (estado) {
       case "activa":
-        return <Badge className="bg-green-100 text-green-800">Activa</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-400">Activa</Badge>
       case "finalizada":
-        return <Badge className="bg-red-100 text-red-800">Finalizada</Badge>
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-400">Finalizada</Badge>
       case "pendiente":
-        return <Badge className="bg-yellow-100 text-yellow-800">Pendiente</Badge>
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-400">Pendiente</Badge>
       default:
         return <Badge variant="secondary">{estado}</Badge>
     }

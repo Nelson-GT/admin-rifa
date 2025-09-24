@@ -51,8 +51,13 @@ interface Boleto {
 }
 
 async function getRifaById(id: string) {
-  // Always use fallback data to avoid connection issues
-  // return fallbackRifas.find((rifa) => rifa.id.toString() === id) || null
+  const { error: liberarBoletosError } = await supabase.rpc('liberar_boletos_reservados');
+  if (liberarBoletosError) {
+    console.error('Error al liberar boletos:', liberarBoletosError);
+  } else {
+    console.log('Boletos expirados liberados con éxito.');
+  }
+
   const { data, error } = await supabase
     .from('Rifas')
     .select('*')
@@ -157,11 +162,11 @@ export default async function RifaDetailPage({ params }: PageProps) {
   const getStatusBadge = (estado: string) => {
     switch (estado) {
       case "activa":
-        return <Badge className="bg-green-100 text-green-800">Activa</Badge>
+        return <Badge className="bg-green-100 text-green-800 hover:bg-green-400">Activa</Badge>
       case "finalizada":
-        return <Badge className="bg-red-100 text-red-800">Finalizada</Badge>
+        return <Badge className="bg-red-100 text-red-800 hover:bg-red-400">Finalizada</Badge>
       case "pendiente":
-        return <Badge className="bg-yellow-100 text-yellow-800">Pendiente</Badge>
+        return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-400">Pendiente</Badge>
       default:
         return <Badge variant="secondary">{estado}</Badge>
     }

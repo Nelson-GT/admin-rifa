@@ -33,8 +33,8 @@ export function AdminNav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
-            <Link href="/admin/dashboard" className="text-xl font-bold text-purple-600">
-              🎲 Sistema de Rifas
+            <Link href="/admin/dashboard" className="text-xl font-bold text-orange-600">
+              Rifas Corralitos
             </Link>
             <div className="flex space-x-4">
               <Link
